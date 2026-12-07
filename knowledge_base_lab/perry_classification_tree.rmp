@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="12.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.1.001" expanded="true" height="68" name="Read Perry T20I" width="90" x="45" y="34">
+        <parameter key="csv_file" value="C:/Users/dell/Desktop/abdullah/Ai/data/altair/perry_t20i.csv"/>
+        <parameter key="column_separators" value=","/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="true"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="Asia/Karachi"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="UTF-8"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="date.false.polynominal.attribute"/>
+          <parameter key="1" value="opposition.true.polynominal.attribute"/>
+          <parameter key="2" value="ground.true.polynominal.attribute"/>
+          <parameter key="3" value="home_away.true.polynominal.attribute"/>
+          <parameter key="4" value="batting.true.polynominal.attribute"/>
+          <parameter key="5" value="batting_position.true.integer.attribute"/>
+          <parameter key="6" value="format_avg_before.true.real.attribute"/>
+          <parameter key="7" value="last5_avg_runs.true.real.attribute"/>
+          <parameter key="8" value="prev_innings_runs.false.integer.attribute"/>
+          <parameter key="9" value="bat_first_avg_before.true.real.attribute"/>
+          <parameter key="10" value="bat_second_avg_before.true.real.attribute"/>
+          <parameter key="11" value="sr_before.true.real.attribute"/>
+          <parameter key="12" value="balls_per_inn_before.true.real.attribute"/>
+          <parameter key="13" value="fours_per_inn_before.true.real.attribute"/>
+          <parameter key="14" value="sixes_per_inn_before.true.real.attribute"/>
+          <parameter key="15" value="runs.false.integer.attribute"/>
+          <parameter key="16" value="run_class.true.polynominal.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.1.001" expanded="true" height="82" name="Set Role" width="90" x="179" y="34">
+        <list key="set_roles">
+          <parameter key="run_class" value="label"/>
+        </list>
+      </operator>
+      <operator activated="true" class="remove_duplicates" compatibility="12.1.001" expanded="true" height="103" name="Remove Duplicates" width="90" x="313" y="34">
+        <parameter key="attribute_filter_type" value="all"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="treat_missing_values_as_duplicates" value="false"/>
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.1.001" expanded="true" height="82" name="Write CSV" width="90" x="447" y="187">
+        <parameter key="csv_file" value="C:/Users/dell/Desktop/abdullah/Ai/data/altair/perry_duplicates.csv"/>
+        <parameter key="column_separator" value=","/>
+        <parameter key="write_attribute_names" value="true"/>
+        <parameter key="quote_nominal_values" value="true"/>
+        <parameter key="format_date_attributes" value="true"/>
+        <parameter key="append_to_file" value="false"/>
+        <parameter key="encoding" value="SYSTEM"/>
+      </operator>
+      <operator activated="true" class="split_data" compatibility="12.1.001" expanded="true" height="103" name="Split Data" width="90" x="447" y="34">
+        <enumeration key="partitions">
+          <parameter key="ratio" value="0.8"/>
+          <parameter key="ratio" value="0.2"/>
+        </enumeration>
+        <parameter key="sampling_type" value="linear sampling"/>
+        <parameter key="use_local_random_seed" value="false"/>
+        <parameter key="local_random_seed" value="1992"/>
+      </operator>
+      <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="12.1.001" expanded="true" height="103" name="Decision Tree" width="90" x="581" y="34">
+        <parameter key="criterion" value="gain_ratio"/>
+        <parameter key="maximal_depth" value="3"/>
+        <parameter key="apply_pruning" value="true"/>
+        <parameter key="confidence" value="0.1"/>
+        <parameter key="apply_prepruning" value="true"/>
+        <parameter key="minimal_gain" value="0.01"/>
+        <parameter key="minimal_leaf_size" value="5"/>
+        <parameter key="minimal_size_for_split" value="4"/>
+        <parameter key="number_of_prepruning_alternatives" value="3"/>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.1.001" expanded="true" height="124" name="Multiply" width="90" x="715" y="34"/>
+      <operator activated="true" class="apply_model" compatibility="12.1.001" expanded="true" height="82" name="Apply Model" width="90" x="849" y="136">
+        <list key="application_parameters"/>
+      </operator>
+      <operator activated="true" class="performance_classification" compatibility="12.1.001" expanded="true" height="82" name="Performance" width="90" x="983" y="136">
+        <parameter key="main_criterion" value="first"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="classification_error" value="false"/>
+        <parameter key="kappa" value="false"/>
+        <parameter key="weighted_mean_recall" value="true"/>
+        <parameter key="weighted_mean_precision" value="true"/>
+        <parameter key="skip_undefined_labels" value="true"/>
+        <parameter key="use_example_weights" value="true"/>
+        <list key="class_weights"/>
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.1.001" expanded="true" height="68" name="Read Next Innings" width="90" x="715" y="289">
+        <parameter key="csv_file" value="C:/Users/dell/Desktop/abdullah/Ai/data/altair/perry_next_t20i_full.csv"/>
+        <parameter key="column_separators" value=","/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="true"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="Asia/Karachi"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="UTF-8"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="date.false.polynominal.attribute"/>
+          <parameter key="1" value="opposition.true.polynominal.attribute"/>
+          <parameter key="2" value="ground.true.polynominal.attribute"/>
+          <parameter key="3" value="home_away.true.polynominal.attribute"/>
+          <parameter key="4" value="batting.true.polynominal.attribute"/>
+          <parameter key="5" value="batting_position.true.integer.attribute"/>
+          <parameter key="6" value="format_avg_before.true.real.attribute"/>
+          <parameter key="7" value="last5_avg_runs.true.real.attribute"/>
+          <parameter key="8" value="prev_innings_runs.false.integer.attribute"/>
+          <parameter key="9" value="bat_first_avg_before.true.real.attribute"/>
+          <parameter key="10" value="bat_second_avg_before.true.real.attribute"/>
+          <parameter key="11" value="sr_before.true.real.attribute"/>
+          <parameter key="12" value="balls_per_inn_before.true.real.attribute"/>
+          <parameter key="13" value="fours_per_inn_before.true.real.attribute"/>
+          <parameter key="14" value="sixes_per_inn_before.true.real.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.1.001" expanded="true" height="82" name="Predict Next Innings" width="90" x="849" y="289">
+        <list key="application_parameters"/>
+      </operator>
+      <connect from_op="Read Perry T20I" from_port="output" to_op="Set Role" to_port="example set input"/>
+      <connect from_op="Set Role" from_port="example set output" to_op="Remove Duplicates" to_port="example set input"/>
+      <connect from_op="Remove Duplicates" from_port="example set output" to_op="Split Data" to_port="example set"/>
+      <connect from_op="Remove Duplicates" from_port="duplicates" to_op="Write CSV" to_port="input"/>
+      <connect from_op="Split Data" from_port="partition 1" to_op="Decision Tree" to_port="training set"/>
+      <connect from_op="Split Data" from_port="partition 2" to_op="Apply Model" to_port="unlabelled data"/>
+      <connect from_op="Decision Tree" from_port="model" to_op="Multiply" to_port="input"/>
+      <connect from_op="Multiply" from_port="output 1" to_port="result 1"/>
+      <connect from_op="Multiply" from_port="output 2" to_op="Apply Model" to_port="model"/>
+      <connect from_op="Multiply" from_port="output 3" to_op="Predict Next Innings" to_port="model"/>
+      <connect from_op="Apply Model" from_port="labelled data" to_op="Performance" to_port="labelled data"/>
+      <connect from_op="Performance" from_port="performance" to_port="result 2"/>
+      <connect from_op="Performance" from_port="example set" to_port="result 3"/>
+      <connect from_op="Read Next Innings" from_port="output" to_op="Predict Next Innings" to_port="unlabelled data"/>
+      <connect from_op="Predict Next Innings" from_port="labelled data" to_port="result 4"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <portSpacing port="sink_result 4" spacing="0"/>
+      <portSpacing port="sink_result 5" spacing="0"/>
+    </process>
+  </operator>
+</process>
